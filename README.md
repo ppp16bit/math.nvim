@@ -2,17 +2,14 @@
 
 Find and insert Unicode math symbols in any editable Neovim buffer. Each of the 97 catalog entries has a one- or two-key query that selects it first. Open the picker, type a query and press Enter.
 
-The catalog covers Greek, Logic, Arrows, Sets, Relations, Operators, Calculus, Type Theory and Number Sets. The picker uses a native floating window and inherits the active colorscheme, including Solarized Light. It requires Neovim 0.10+ and has no external dependencies.
+## Install with LazyVim
 
-## Install with lazy.nvim or LazyVim
-
-For local development, clone the project to a directory of your choice. In LazyVim, save this spec as `lua/plugins/math-symbols.lua` under your Neovim configuration directory. Set `dir` to your checkout.
+Save this lazy.nvim spec as `~/.config/nvim/lua/plugins/math-symbols.lua`:
 
 ```lua
 return {
   {
-    dir = vim.fn.expand("~/Projects/math.nvim"),
-    name = "math.nvim",
+    "ppp16bit/math.nvim",
     main = "math_symbols",
     lazy = false,
     opts = {},
@@ -20,7 +17,13 @@ return {
 }
 ```
 
-To install from a Git remote via lazy.nvim, replace the `dir` line with `url = "YOUR_GIT_CLONE_URL",`. Restart Neovim, open an editable buffer and run `:MathSymbols`.
+Restart Neovim, open an editable buffer and run `:MathSymbols`. Type `ne` and press Enter to insert ≠.
+
+The picker uses a native floating window, requires Neovim 0.10+ and has no external dependencies. The catalog covers Greek, Logic, Arrows, Sets, Relations, Operators, Calculus, Type Theory and Number Sets.
+
+## Local development
+
+To load a local checkout, replace `"ppp16bit/math.nvim",` in the spec above with `dir = vim.fn.expand("~/Projects/math.nvim"),` and adjust the path to your checkout.
 
 ## Configuration
 
